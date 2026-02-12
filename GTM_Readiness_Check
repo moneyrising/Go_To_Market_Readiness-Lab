@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rising Rose · Messaging Alignment Lab (Aligned)</title>
+  <title>Rising Rose · GTM Readiness Snapshot (Aligned → Steward)</title>
   <style>
     * {
       margin: 0;
@@ -15,9 +15,10 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
         sans-serif;
       background: #fdfaf3;
-      color: #0f172a;
-      min-height: 100vh;
+      color: #1f2937;
+      margin: 0;
       padding: 20px;
+      min-height: 100vh;
     }
 
     .container {
@@ -57,13 +58,14 @@
 
     .header h1 {
       font-size: 1.8rem;
-      font-weight: 700;
+      margin-bottom: 0.1rem;
     }
 
     .header p {
       font-size: 0.95rem;
       opacity: 0.95;
-      max-width: 600px;
+      max-width: 620px;
+      margin: 0;
       line-height: 1.5;
     }
 
@@ -109,7 +111,7 @@
 
     h2 {
       font-size: 1.4rem;
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.5rem;
       color: #111827;
     }
 
@@ -129,7 +131,7 @@
     label {
       font-weight: 600;
       display: block;
-      margin-bottom: 0.28rem;
+      margin-bottom: 0.3rem;
       color: #111827;
       font-size: 0.95rem;
     }
@@ -137,10 +139,11 @@
     .micro-label {
       font-size: 0.84rem;
       color: #6b7280;
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.6rem;
     }
 
-    input,
+    input[type="number"],
+    input[type="text"],
     textarea,
     select {
       width: 100%;
@@ -148,7 +151,7 @@
       border: 2px solid #e5e7eb;
       border-radius: 8px;
       font-size: 0.96rem;
-      margin-bottom: 0.9rem;
+      margin-bottom: 0.95rem;
       resize: vertical;
       background: #fefdf9;
       font-family: inherit;
@@ -176,39 +179,85 @@
       border-left: 5px solid #e59b18;
     }
 
-    .two-column {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 0.2rem;
     }
 
-    .highlight-box {
+    .radio-option {
+      display: flex;
+      align-items: center;
+      padding: 0.8rem 0.8rem;
+      background: #ffffff;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.93rem;
+      color: #111827;
+    }
+
+    .radio-option:hover {
+      border-color: #e59b18;
       background: #fffbeb;
-      border: 1px solid #f1d08a;
-      border-radius: 10px;
-      padding: 0.9rem;
-      font-size: 0.9rem;
-      line-height: 1.6;
-      margin-bottom: 1rem;
-      color: #4b5563;
     }
 
-    .output-box {
-      background: #eff6ff;
+    .radio-option input[type="radio"] {
+      margin-right: 0.65rem;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .radio-option span {
+      display: inline-block;
+    }
+
+    .result-box {
+      background: linear-gradient(135deg, #fef9c3 0%, #fffbeb 100%);
+      padding: 1.4rem 1.2rem;
       border-radius: 12px;
-      padding: 1.1rem;
-      margin-top: 0.8rem;
-      border: 1px solid #bfdbfe;
-      font-size: 0.95rem;
+      margin: 1.3rem 0;
+      border: 2px solid #facc15;
+      display: none;
+      font-size: 0.96rem;
       line-height: 1.6;
-      color: #1f2937;
     }
 
-    .output-title {
-      font-weight: 600;
-      color: #1d4ed8;
-      margin-bottom: 0.4rem;
+    .result-box.show {
+      display: block;
+    }
+
+    .result-ready {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 2px solid #10b981;
+    }
+
+    .result-almost {
+      background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+      border: 2px solid #f59e0b;
+    }
+
+    .result-not-ready {
+      background: linear-gradient(135deg, #fef3c7 0%, #fffbeb 100%);
+      border: 2px solid #f59e0b;
+    }
+
+    .action-list {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 0.9rem;
+      margin-top: 1rem;
       font-size: 0.9rem;
+    }
+
+    .action-list ul,
+    .action-list ol {
+      margin-top: 0.5rem;
+      padding-left: 1.3rem;
+      line-height: 1.7;
     }
 
     .btn {
@@ -236,37 +285,47 @@
     }
 
     .btn-secondary {
-      background: #e5e7eb;
-      color: #111827;
+      background: #6b7280;
+      color: #ffffff;
       margin-left: 0.5rem;
     }
 
     .btn-secondary:hover {
-      background: #d1d5db;
+      background: #4b5563;
     }
 
-    .btn-copy {
-      background: #10b981;
-      color: #f9fafb;
-      font-size: 0.85rem;
-      padding: 0.4rem 0.9rem;
+    .progress-indicator {
+      background: #fefce8;
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1.4rem;
+      border: 1px solid #f1d08a;
+      font-size: 0.9rem;
+    }
+
+    .progress-bar {
+      background: #e5e7eb;
+      height: 8px;
+      border-radius: 4px;
+      overflow: hidden;
       margin-top: 0.5rem;
     }
 
-    .btn-copy:hover {
-      background: #059669;
+    .progress-fill {
+      background: linear-gradient(90deg, #f5b824 0%, #e59b18 100%);
+      height: 100%;
+      width: 0;
+      transition: width 0.3s ease;
     }
 
-    .copy-row {
-      margin-top: 0.8rem;
-      border-top: 1px solid #e5e7eb;
-      padding-top: 0.8rem;
-    }
-
-    .note {
-      font-size: 0.88rem;
-      color: #6b7280;
-      margin-top: 0.5rem;
+    .highlight-box {
+      background: #fef9c3;
+      border-left: 4px solid #facc15;
+      padding: 0.9rem;
+      margin: 1rem 0;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #4b5563;
     }
 
     .sidebar-title {
@@ -276,33 +335,10 @@
       font-weight: 700;
     }
 
-    .info-card {
-      background: #fff7d6;
-      border-radius: 10px;
-      padding: 0.9rem 0.9rem;
-      border: 1px solid #f1d08a;
-      margin-bottom: 0.9rem;
-      font-size: 0.9rem;
-    }
-
-    .info-card h4 {
-      font-size: 0.9rem;
-      color: #92400e;
-      margin-bottom: 0.35rem;
-    }
-
-    .info-card p {
+    .sidebar p {
       color: #4b5563;
-      line-height: 1.5;
-      font-size: 0.86rem;
-    }
-
-    .tips-list {
-      line-height: 1.7;
-      padding-left: 1.2rem;
-      margin-top: 0.5rem;
-      font-size: 0.88rem;
-      color: #4b5563;
+      line-height: 1.6;
+      font-size: 0.9rem;
     }
 
     .definitions {
@@ -353,9 +389,6 @@
         border-left: none;
         border-top: 1px solid #f1d08a;
       }
-      .two-column {
-        grid-template-columns: 1fr;
-      }
     }
   </style>
 </head>
@@ -364,503 +397,530 @@
     <header class="header">
       <div class="header-main">
         <div class="brand">Rising Rose · Stage 2 · Aligned</div>
-        <h1>Messaging Alignment Lab</h1>
+        <h1>GTM Readiness Snapshot</h1>
         <p>
-          You already have a core client message. This lab lines it up with your
-          buyer’s real day and turns it into small, usable pieces of copy you
-          can repeat across channels.
+          Before you choose marketing channels or build a launch plan, let’s see
+          what season you’re in. This snapshot checks if you’re in
+          <strong>validation season</strong> (stay in Aligned) or
+          <strong>GTM season</strong> (ready for Steward tools).
         </p>
       </div>
       <div class="stage-pill">
-        <span>Stage 2 · Aligned</span>
-        <span>Question: Does my message meet their real life?</span>
+        <span>Aligned → Steward</span>
+        <span>Question: Is this ready to be amplified?</span>
       </div>
     </header>
 
     <div class="main">
       <section class="workspace">
-        <!-- Step 0 -->
-        <h2>Step 0 · Bring In Your Core Message</h2>
+        <div class="progress-indicator">
+          <strong>Readiness Assessment</strong>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <p class="micro-label" style="margin-top: 0.5rem;">
+            Complete all sections to see your readiness score and season.
+          </p>
+        </div>
+
+        <h2>Your Offer Foundation</h2>
         <p class="helper">
-          Paste the short version you wrote in the Client-Lens Magnet tool. We
-          will reuse this line in different ways, not reinvent it each time.
+          These questions determine if you have something solid to market, or if
+          you’re still listening, testing, and shaping.
         </p>
 
         <div class="step">
-          <label for="coreMessage">Your core client-facing line</label>
+          <label>1. How many paying clients have you served with this offer?</label>
           <p class="micro-label">
-            Example: I help work-from-home moms who also homeschool create calm,
-            repeatable weekly plans so their work and lessons both get the time
-            they need.
+            Count real clients who paid you money (not beta testers, not friends
+            doing you a favor, not people you helped for free).
           </p>
-          <textarea
-            id="coreMessage"
-            placeholder="Paste your own short version here."
-          ></textarea>
-        </div>
-
-        <!-- Step 1 -->
-        <h2>Step 1 · Map Their Real Day</h2>
-        <p class="helper">
-          You’re naming what their life actually looks like, what isn’t
-          working, how that feels, and what needs to change for them to say
-          “yes”.
-        </p>
-
-        <div class="step">
-          <label for="situation">Situation · what a normal weekday looks like</label>
-          <p class="micro-label">
-            Example: juggling client work, homeschool blocks, and house tasks in
-            the same space and hours.
-          </p>
-          <textarea
-            id="situation"
-            placeholder="Describe a normal weekday in 3–5 simple lines."
-          ></textarea>
-
-          <label for="problem">Problem · what keeps not working</label>
-          <p class="micro-label">
-            Example: plans fall apart by Tuesday, constant switching between
-            roles, never feeling on top of it.
-          </p>
-          <textarea
-            id="problem"
-            placeholder="What keeps breaking or not working, even when they try to fix it?"
-          ></textarea>
-
-          <label for="pain">Pain · how this feels in their body and mind</label>
-          <p class="micro-label">
-            Example: tension, guilt, racing thoughts at night, snapping at kids
-            or clients, feeling like they’re failing at all roles.
-          </p>
-          <textarea
-            id="pain"
-            placeholder="What does this cost them in energy, stress, self-trust, or relationships?"
-          ></textarea>
-
-          <label for="payoff">Payoff needed · what must be true to feel worth it</label>
-          <p class="micro-label">
-            Example: calmer mornings, a simple weekly plan, time blocks that
-            protect both income and kids, and more breathing room.
-          </p>
-          <textarea
-            id="payoff"
-            placeholder="What needs to change for your offer to feel like a clear yes right now?"
-          ></textarea>
-        </div>
-
-        <div class="highlight-box">
-          <strong>Connector</strong><br />
-          Your message works best when it says: “I see the kind of day you’re
-          living, I get what keeps breaking, I know how that actually feels, and
-          I’m clear about what gets better and why it’s worth it.”
-        </div>
-
-        <!-- Step 2 -->
-        <h2>Step 2 · Choose One Channel and Intent</h2>
-        <p class="helper">
-          We’ll shape one piece of messaging at a time, on purpose instead of
-          posting just to post.
-        </p>
-
-        <div class="step">
-          <label for="channel">Channel for this round</label>
-          <select id="channel">
-            <option value="email">Email newsletter or automation</option>
-            <option value="instagramPost">Instagram / Threads feed post</option>
-            <option value="instagramStory">Instagram story</option>
-            <option value="facebook">Facebook post</option>
-            <option value="websiteHero">Website hero (top of page)</option>
-            <option value="aboutSection">About page section</option>
-            <option value="salesPage">Sales page intro</option>
-            <option value="liveConversation">Live conversation (what do you do?)</option>
-            <option value="dmInvite">DM or voice-note invite</option>
-          </select>
-
-          <label for="intent">What is this piece trying to do?</label>
-          <select id="intent">
-            <option value="selfIdentify">
-              Help them recognize themselves (“this is me”)
-            </option>
-            <option value="selfQualify">
-              Help them decide if this is for them (fit or not)
-            </option>
-            <option value="timingFit">
-              Help them see if now is the right time
-            </option>
-            <option value="nextStep">
-              Invite them into a clear, simple next step
-            </option>
-          </select>
-
-          <label for="tone">Tone for this piece</label>
-          <select id="tone">
-            <option value="calm">Calm and steady</option>
-            <option value="warm">Warm and encouraging</option>
-            <option value="direct">Direct and clear</option>
-            <option value="playful">Light and playful</option>
-            <option value="grounded">Grounded and honest</option>
-          </select>
-
-          <div class="highlight-box">
-            <strong>Why this matters</strong><br />
-            Without choosing an intent, it’s easy to write a post or email that
-            feels busy but doesn’t actually move anyone. This step helps you say
-            one clear thing, to one person, for one reason.
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="paidClients" value="0" />
+              <span>0 clients – I haven’t sold this yet.</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="paidClients" value="1-2" />
+              <span>1–2 clients.</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="paidClients" value="3-4" />
+              <span>3–4 clients.</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="paidClients" value="5+" />
+              <span>5+ clients.</span>
+            </label>
           </div>
         </div>
 
-        <!-- Step 3 -->
-        <h2>Step 3 · Build a Simple Flow</h2>
+        <div class="step">
+          <label>2. Can you describe what you sell in one clear sentence?</label>
+          <p class="micro-label">
+            Example: I run a 4-week time management program for work-from-home
+            moms who homeschool.
+          </p>
+          <textarea
+            id="offerDescription"
+            placeholder="Write your one-sentence description here..."
+          ></textarea>
+        </div>
+
+        <div class="step">
+          <label>
+            3. Do your last 2–3 clients describe your work the same way?
+          </label>
+          <p class="micro-label">
+            If you asked them “what did I help you with?”, would they say
+            similar things?
+          </p>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="clientAlignment" value="no-clients" />
+              <span>I don’t have 2–3 clients yet.</span>
+            </label>
+            <label class="radio-option">
+              <input
+                type="radio"
+                name="clientAlignment"
+                value="different"
+              />
+              <span>No – they’d each describe it differently.</span>
+            </label>
+            <label class="radio-option">
+              <input
+                type="radio"
+                name="clientAlignment"
+                value="similar"
+              />
+              <span>Somewhat – there’s a general theme.</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="clientAlignment" value="same" />
+              <span>Yes – they’d use almost the same words.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="step">
+          <label>4. Do you have clear pricing?</label>
+          <p class="micro-label">
+            Can someone ask “how much?” and you have a number ready, or are you
+            still deciding case-by-case?
+          </p>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="pricing" value="no-price" />
+              <span>No – I’m still figuring out what to charge.</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="pricing" value="varies" />
+              <span>It varies – I adjust based on the person.</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="pricing" value="clear" />
+              <span>Yes – I have set pricing I can state confidently.</span>
+            </label>
+          </div>
+        </div>
+
+        <h2>Your Message Clarity</h2>
         <p class="helper">
-          We’ll turn what you wrote into a tiny story: meet them where they are,
-          name what hurts, point to what can change, and offer a next step.
+          Marketing doesn’t work if people don’t understand what you do or who
+          it’s for.
         </p>
 
         <div class="step">
-          <div class="two-column">
-            <div>
-              <label for="hook">Opening line · meet the situation or pain</label>
-              <p class="micro-label">
-                One sentence that makes them think “that’s my day”.
-              </p>
-              <textarea
-                id="hook"
-                placeholder="Start by naming their world or how it feels."
-              ></textarea>
-            </div>
-            <div>
-              <label for="middle">Middle · connect situation, pain, payoff</label>
-              <p class="micro-label">
-                2–3 lines that link what’s hard now to what could be different
-                with your support.
-              </p>
-              <textarea
-                id="middle"
-                placeholder="Connect the dots between today and the change you help create."
-              ></textarea>
-            </div>
-          </div>
-
-          <label for="invite" style="margin-top: 0.8rem;"
-            >Invite · next step (simple, no pressure)</label
-          >
+          <label>
+            5. When you tell someone what you do, do they immediately know if
+            it’s for them?
+          </label>
           <p class="micro-label">
-            Example: If this sounds like you, hit reply with “PLAN” and I’ll
-            send you a simple outline. Match the invite to your intent and
-            channel.
+            Example: If you say “I help work-from-home moms who homeschool,”
+            they know instantly if that’s them or not.
+          </p>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="messageClarity" value="confused" />
+              <span>No – they usually ask follow-up questions or look confused.</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="messageClarity" value="sometimes" />
+              <span>Sometimes – it depends on how I explain it.</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="messageClarity" value="yes" />
+              <span>Yes – they say “oh, that’s me!” or “that’s not me”.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="step">
+          <label>6. Can you name the one main problem you solve?</label>
+          <p class="micro-label">
+            Not a list of five things. One main struggle your people come to you
+            with.
           </p>
           <textarea
-            id="invite"
-            placeholder="Write one clear, doable next step."
+            id="mainProblem"
+            placeholder="Example: They can’t find a rhythm that fits both client work and family, so they’re constantly behind."
           ></textarea>
+        </div>
 
-          <button class="btn btn-primary" onclick="buildSnippets()">
-            Build channel-specific snippets
+        <h2>Market Validation Signals</h2>
+        <p class="helper">
+          These tell us if people actually want what you’re selling.
+        </p>
+
+        <div class="step">
+          <label>
+            7. Have people asked you for help with this problem without you
+            bringing it up first?
+          </label>
+          <p class="micro-label">
+            This is a signal that the need exists in the market, not just in
+            your head.
+          </p>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="inboundInterest" value="no" />
+              <span>No – I’m the one bringing it up in conversations.</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="inboundInterest" value="once-twice" />
+              <span>Once or twice.</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="inboundInterest" value="regularly" />
+              <span>Yes – it happens regularly.</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="step">
+          <label>8. When you’ve had sales conversations, what’s your close rate?</label>
+          <p class="micro-label">
+            Of the people you talk to about your offer, how many actually buy?
+          </p>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="closeRate" value="none" />
+              <span>I haven’t had sales conversations yet.</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="closeRate" value="low" />
+              <span>Less than 20% (1 in 5 or fewer).</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="closeRate" value="medium" />
+              <span>20–50% (about 1 in 3).</span>
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="closeRate" value="high" />
+              <span>Over 50% (more than half).</span>
+            </label>
+          </div>
+        </div>
+
+        <div style="margin-top: 2rem;">
+          <button class="btn btn-primary" onclick="assessReadiness()">
+            See my readiness score & season
           </button>
-          <button class="btn btn-secondary" onclick="resetLab()">
-            Start this lab over
+          <button class="btn btn-secondary" onclick="resetForm()">
+            Start over
           </button>
-          <p class="note">
-            You can run this as many times as you like with different channels
-            and intents. Save the versions that feel closest to your voice.
-          </p>
         </div>
 
-        <!-- Step 4 -->
-        <h2>Step 4 · See Your Aligned Snippets</h2>
-        <p class="helper">
-          Below are small pieces of copy based on the same core message and
-          buyer reality. They’re meant to be drafts you tweak, not final
-          scripts.
-        </p>
-
-        <div class="step">
-          <div class="output-box" id="summaryOutput">
-            <div class="output-title">
-              Quick summary of what you mapped
-            </div>
-            <div id="summaryText"></div>
-          </div>
-
-          <div class="copy-row">
-            <div class="output-title">Channel-specific idea</div>
-            <div id="channelOutput"></div>
-            <button class="btn btn-copy" onclick="copyText('channelOutput')">
-              Copy snippet
-            </button>
-          </div>
-
-          <div class="copy-row">
-            <div class="output-title">
-              “What I do” sentence for live conversations
-            </div>
-            <div id="liveOutput"></div>
-            <button class="btn btn-copy" onclick="copyText('liveOutput')">
-              Copy sentence
-            </button>
-          </div>
-
-          <div class="copy-row">
-            <div class="output-title">Website hero idea (top of page)</div>
-            <div id="heroOutput"></div>
-            <button class="btn btn-copy" onclick="copyText('heroOutput')">
-              Copy hero idea
-            </button>
-          </div>
-
-          <p class="note">
-            Notice how all of these pieces repeat the same story in different
-            outfits. That’s message alignment: one clear core, many consistent
-            expressions.
-          </p>
+        <div id="resultBox" class="result-box">
+          <h3 id="resultTitle" style="margin-top: 0;"></h3>
+          <div id="resultMessage"></div>
+          <div id="nextSteps"></div>
         </div>
       </section>
 
       <aside class="sidebar">
         <h3 class="sidebar-title">You are here in Rising Rose</h3>
+        <p>
+          This snapshot closes out Stage 2 · Aligned. It tells you whether
+          you’re in a <strong>validation season</strong> (stay in Aligned
+          tools) or a <strong>GTM season</strong> (ready for Steward tools on
+          channels, traffic, and conversion).
+        </p>
 
-        <div class="info-card">
-          <h4>Stage 2 · Aligned (Pre‑GTM)</h4>
-          <p>
-            This lab assumes you have a core line from the Client-Lens Magnet.
-            It helps you match that line to your buyer’s real day, and shape it
-            into messages that are kind to both of you.
-          </p>
+        <h3 style="margin-top: 1.4rem;">What “ready for GTM” actually means</h3>
+        <div class="highlight-box">
+          <strong>You’re in GTM season when:</strong>
+          <ul style="margin-top: 0.4rem;">
+            <li>You’ve sold this offer at least 5 times.</li>
+            <li>Clients describe it in similar language.</li>
+            <li>People say “yes” when you present it.</li>
+            <li>You can explain it in one sentence.</li>
+          </ul>
         </div>
 
-        <div class="info-card">
-          <h4>How this connects</h4>
-          <p>
-            System Building Playground → Client-Lens Magnet → Messaging
-            Alignment Lab. From internal system, to one core client line, to
-            small pieces of copy you can reuse in email, posts, pages, and
-            conversations.
-          </p>
-        </div>
+        <p>
+          Marketing amplifies what you already have. If your offer isn’t clear,
+          or people aren’t buying when you talk to them directly, marketing will
+          just amplify that confusion and drain your energy.
+        </p>
 
-        <h3 style="margin-top: 1.2rem;">
-          How to use this if you’re busy & neurospicy
-        </h3>
-        <ul class="tips-list">
-          <li>Do this in short passes: Step 0–1 today, the rest later.</li>
-          <li>Use bullet phrases. You can smooth into full sentences at the end.</li>
-          <li>
-            Repeat with the same persona but different intent: recognize vs.
-            decide vs. act.
-          </li>
-          <li>
-            Notice which channel feels easiest to write for; you can lean on
-            that first.
-          </li>
-        </ul>
-
-        <h3 style="margin-top: 1.2rem;">How this ties into your system</h3>
-        <p style="color: #4b5563; line-height: 1.6; font-size: 0.88rem;">
-          System Building Playground gave you the big picture of your offers and
-          flow. The Client-Lens Magnet gave you one core buyer-facing line. This
-          lab ties that line to real people, real days, and real channels so
-          when you go to Steward tools, you’re not guessing — you’re repeating.
+        <h3 style="margin-top: 1.4rem;">From System Building Playground</h3>
+        <p>
+          If you completed the System Building Playground, you already mapped
+          your containers and model. This snapshot tells you if those containers
+          are validated enough to start marketing, or if you need a few more
+          test clients first.
         </p>
 
         <div class="definitions">
-          <h4>Shared Language · Aligned</h4>
+          <h4>Shared Language · Aligned → Steward</h4>
           <dl>
-            <dt>Core line</dt>
+            <dt>Validation season</dt>
             <dd>
-              Your short, client-facing sentence about who you help and what you
-              help them do.
+              You’re still testing, listening, and adjusting your offer, message
+              and pricing with real people.
             </dd>
-            <dt>Buyer reality</dt>
+            <dt>GTM season</dt>
             <dd>
-              The actual day, problems, feelings, and payoffs in your person’s
-              life — not just your offer features.
+              You have enough proof to choose channels and build repeatable
+              systems to find more of the right people.
             </dd>
-            <dt>Snippet</dt>
+            <dt>Readiness score</dt>
             <dd>
-              A small piece of copy (one hook, one story, one invite) that
-              carries the same core message.
+              A rough measure of how many foundational pieces are in place. It’s
+              for guidance, not judgment.
             </dd>
-            <dt>Intent</dt>
+            <dt>Offer foundation</dt>
             <dd>
-              The specific job a message is doing: helping them see themselves,
-              decide fit, gauge timing, or take a next step.
+              The combination of a clear offer, consistent client language,
+              aligned pricing, and a named main problem.
             </dd>
           </dl>
         </div>
 
         <div class="readiness-reminder">
-          <strong>Readiness note:</strong> If you feel totally stuck naming a
-          specific person, day, and payoff, you may still be in a “listening and
-          validation” season. That’s okay. You can use this lab as a sandbox and
-          return after a few more real conversations or Rooted work.
+          <strong>Readiness note:</strong> If your score lands in
+          “validation season”, you are not behind. It simply means your next
+          right work is more conversations, test clients, and language
+          tightening — not more channels or content volume.
         </div>
       </aside>
     </div>
   </div>
 
   <script>
-    function getField(id, fallback) {
-      const value = document.getElementById(id).value.trim();
-      return value || fallback;
-    }
+    function assessReadiness() {
+      const paidClients =
+        document.querySelector('input[name="paidClients"]:checked')?.value ||
+        "";
+      const offerDescription = document
+        .getElementById("offerDescription")
+        .value.trim();
+      const clientAlignment =
+        document.querySelector('input[name="clientAlignment"]:checked')
+          ?.value || "";
+      const pricing =
+        document.querySelector('input[name="pricing"]:checked')?.value || "";
+      const messageClarity =
+        document.querySelector('input[name="messageClarity"]:checked')?.value ||
+        "";
+      const mainProblem = document.getElementById("mainProblem").value.trim();
+      const inboundInterest =
+        document.querySelector('input[name="inboundInterest"]:checked')
+          ?.value || "";
+      const closeRate =
+        document.querySelector('input[name="closeRate"]:checked')?.value || "";
 
-    function buildSnippets() {
-      const core = getField(
-        "coreMessage",
-        "I help service-based solopreneurs build steadier, kinder businesses."
-      );
-      const situation = getField(
-        "situation",
-        "Most days are a blur of client work, home responsibilities, and trying to keep money steady."
-      );
-      const problem = getField(
-        "problem",
-        "Plans fall apart by midweek, and they spend most of their time reacting instead of following a simple rhythm."
-      );
-      const pain = getField(
-        "pain",
-        "They go to bed tense and exhausted, feel behind with both clients and family, and wonder if they’re failing at everything."
-      );
-      const payoff = getField(
-        "payoff",
-        "They want a clear plan, realistic time blocks, and calmer days where both work and life have space."
-      );
+      let score = 0;
+      const maxScore = 8;
+      let gaps = [];
 
-      const channel = document.getElementById("channel").value;
-      const intent = document.getElementById("intent").value;
-      const tone = document.getElementById("tone").value;
-
-      const hook = getField(
-        "hook",
-        "If your days are a blur of client work, home responsibilities, and constant catch-up, you’re not alone."
-      );
-      const middle = getField(
-        "middle",
-        "There is nothing wrong with you for finding this hard — your life has more moving pieces than most business advice is built for. The right kind of support gives you a simple rhythm you can actually follow, so your work and your life both get to matter."
-      );
-      const invite = getField(
-        "invite",
-        "If this sounds like your world, hit reply and tell me WEEK and I’ll send you a simple outline to start calming your schedule."
-      );
-
-      const summary =
-        `<strong>Persona</strong>: ${core}<br />` +
-        `<strong>Situation</strong>: ${situation}<br />` +
-        `<strong>Problem</strong>: ${problem}<br />` +
-        `<strong>Pain</strong>: ${pain}<br />` +
-        `<strong>Needed payoff</strong>: ${payoff}`.trim();
-      document.getElementById("summaryText").innerHTML = summary;
-
-      let channelLine = "";
-
-      if (channel === "email") {
-        channelLine =
-          "Email idea: open with your hook as the first line, use your middle section as the body, and close with your invite as the PS.";
-      } else if (channel === "instagramPost" || channel === "facebook") {
-        channelLine =
-          "Post idea: use your hook as the first sentence, break your middle into 2–3 short paragraphs, and end with a simple version of your invite — for example, “Save this for your next planning session” or your own call to action.";
-      } else if (channel === "instagramStory") {
-        channelLine =
-          "Story idea: Frame 1 is a short version of your hook, Frame 2 names the problem in one line, Frame 3 names the payoff, Frame 4 shares your invite in a gentle, direct way.";
-      } else if (channel === "websiteHero") {
-        channelLine =
-          "Hero idea: put your core line at the top, one short sentence about the situation and pain underneath, and a button that reflects your invite — for example, “See how this could look for you.”";
-      } else if (channel === "aboutSection") {
-        channelLine =
-          "About page idea: start with a short version of your situation and pain, share one paragraph of your middle, and close the section with your core line as the bridge to your work.";
-      } else if (channel === "salesPage") {
-        channelLine =
-          "Sales page intro idea: use your hook as the first line, add a short paragraph describing the situation and problem, then clearly state your core line and payoff before explaining the details of your offer.";
-      } else if (channel === "liveConversation") {
-        channelLine =
-          "Live conversation idea: when someone asks “what do you do?”, use a simpler version of your core line, then one sentence on the situation, and one sentence on the payoff.";
-      } else if (channel === "dmInvite") {
-        channelLine =
-          "DM / voice-note idea: send a short version of your hook, one line about the payoff, and a gentle invite like “If that sounds like your world, I can send you a simple outline to start with.”";
+      if (paidClients === "5+") {
+        score += 2;
+      } else if (paidClients === "3-4") {
+        score += 1;
+      } else {
+        gaps.push("Get to at least 5 paying clients for this offer.");
       }
 
-      if (intent === "selfIdentify") {
-        channelLine +=
-          " Focus this round on helping them think, “that is my exact day” rather than pushing them to take action.";
-      } else if (intent === "selfQualify") {
-        channelLine +=
-          " Add one line that clearly names who this is for and who it’s not for, so they can decide if it fits their situation.";
-      } else if (intent === "timingFit") {
-        channelLine +=
-          " Add a line that helps them see when your support makes the most sense — for example, “especially if you’re already booked with clients and can’t just drop your work hours.”";
-      } else if (intent === "nextStep") {
-        channelLine +=
-          " Make sure your invite is simple and doable in under two minutes, like replying, saving, or filling a very short form.";
+      if (offerDescription.length >= 20) {
+        score += 1;
+      } else {
+        gaps.push("Write a clear one-sentence offer description.");
       }
 
-      let toneNote = "";
-      if (tone === "calm") {
-        toneNote =
-          " Keep your sentences short and steady. Avoid drama; lean into relief and stability.";
-      } else if (tone === "warm") {
-        toneNote =
-          " Use gentle language and affirm their efforts as you write. You can add small, honest encouragements.";
-      } else if (tone === "direct") {
-        toneNote =
-          " Be clear and to the point. Name what’s hard without circling around it or apologizing for your clarity.";
-      } else if (tone === "playful") {
-        toneNote =
-          " You can use light humor or familiar images from daily life (e.g., “laundry mountain” or cold coffee). Stay honest and grounded, not hypey.";
-      } else if (tone === "grounded") {
-        toneNote =
-          " Keep your language simple, concrete, and honest. Focus on what you can actually help with, not promises you can’t keep.";
+      if (clientAlignment === "same") {
+        score += 1.5;
+      } else if (clientAlignment === "similar") {
+        score += 0.5;
+      } else {
+        gaps.push("Gather 2–3 client descriptions that sound similar.");
       }
 
-      channelLine += toneNote;
-      document.getElementById("channelOutput").innerText = channelLine;
-
-      const liveSentence = `${core} Most of the people I work with are living days like this: ${situation} I help them move from ${problem} toward ${payoff} in small, realistic steps.`;
-      document.getElementById("liveOutput").innerText = liveSentence;
-
-      const heroIdea = `${core} If your days look like ${situation.toLowerCase()} and you’re tired of ${pain.toLowerCase()}, this space is built to help you move toward ${payoff.toLowerCase()} one week at a time.`;
-      document.getElementById("heroOutput").innerText = heroIdea;
-    }
-
-    function copyText(elementId) {
-      const text = document.getElementById(elementId).innerText;
-      if (!text) {
-        alert("There is nothing to copy yet. Try building your snippets first.");
-        return;
+      if (pricing === "clear") {
+        score += 1;
+      } else {
+        gaps.push("Set clear, confident pricing you can name without flinching.");
       }
-      if (!navigator.clipboard) {
-        alert(
-          "Your browser doesn’t support one-click copy. You can manually select and copy the text."
+
+      if (messageClarity === "yes") {
+        score += 1;
+      } else {
+        gaps.push(
+          "Tighten your message so people quickly know if it’s for them or not."
         );
-        return;
       }
-      navigator.clipboard.writeText(text).then(() => {
-        alert("Copied. Paste this into your doc, planner, or content tool.");
-      });
-    }
 
-    function resetLab() {
-      const confirmReset = confirm(
-        "Clear all fields in this lab and start fresh? Your text will be removed from this page."
+      if (mainProblem.length >= 20) {
+        score += 0.5;
+      } else {
+        gaps.push("Name one main problem you solve, in plain language.");
+      }
+
+      if (inboundInterest === "regularly") {
+        score += 1;
+      } else if (inboundInterest === "once-twice") {
+        score += 0.5;
+      } else {
+        gaps.push(
+          "Build more awareness so people start asking you for help without you bringing it up."
+        );
+      }
+
+      if (closeRate === "high") {
+        score += 1;
+      } else if (closeRate === "medium") {
+        score += 0.5;
+      } else if (closeRate === "low" || closeRate === "none") {
+        gaps.push("Have more direct sales conversations to test your offer.");
+      }
+
+      const percentage = (score / maxScore) * 100;
+      document.getElementById("progressFill").style.width = percentage + "%";
+
+      const resultBox = document.getElementById("resultBox");
+      const resultTitle = document.getElementById("resultTitle");
+      const resultMessage = document.getElementById("resultMessage");
+      const nextSteps = document.getElementById("nextSteps");
+
+      resultBox.classList.remove(
+        "result-ready",
+        "result-not-ready",
+        "result-almost"
       );
-      if (!confirmReset) return;
-      document
-        .querySelectorAll("input, textarea")
-        .forEach((el) => (el.value = ""));
-      document.getElementById("channel").value = "email";
-      document.getElementById("intent").value = "selfIdentify";
-      document.getElementById("tone").value = "calm";
-      document.getElementById("summaryText").innerHTML = "";
-      document.getElementById("channelOutput").innerText = "";
-      document.getElementById("liveOutput").innerText = "";
-      document.getElementById("heroOutput").innerText = "";
+      resultBox.classList.add("show");
+
+      if (score >= 6.5) {
+        resultBox.classList.add("result-ready");
+        resultTitle.textContent = "You’re in GTM season.";
+        resultMessage.innerHTML =
+          `<p style="line-height:1.6; margin-bottom:0.8rem;"><strong>Your readiness score: ${Math.round(
+            percentage
+          )}%</strong></p>` +
+          `<p style="line-height:1.6;">You have a validated offer with real client proof and clear language. It’s time to move into Steward tools and design simple, repeatable ways to reach more of the right people.</p>`;
+
+        nextSteps.innerHTML = `
+          <div class="action-list">
+            <strong>Your next steps (Steward tools)</strong>
+            <ul>
+              <li>Go to the <strong>Revenue Runway Mapper</strong> to understand your financial reality and how fast you need new revenue.</li>
+              <li>Then use the <strong>Channel Fit Matrix</strong> to choose 1–2 primary GTM channels that match your life and buyers.</li>
+              <li>From there, build your plan in the <strong>First 10 Clients Pathway</strong>.</li>
+            </ul>
+          </div>
+        `;
+      } else if (score >= 4) {
+        resultBox.classList.add("result-almost");
+        resultTitle.textContent =
+          "Almost in GTM season · 2–3 validation steps away.";
+        resultMessage.innerHTML =
+          `<p style="line-height:1.6; margin-bottom:0.8rem;"><strong>Your readiness score: ${Math.round(
+            percentage
+          )}%</strong></p>` +
+          `<p style="line-height:1.6;">You’re close. A few targeted validation steps will save you from pouring time and money into channels before your offer is truly ready.</p>`;
+
+        nextSteps.innerHTML = `
+          <div class="action-list">
+            <strong>Validation tune-up (Aligned work)</strong>
+            <ul>
+              ${gaps
+                .map((gap) => `<li>${gap}</li>`)
+                .join("")}
+            </ul>
+            <p style="margin-top:0.7rem; line-height:1.6;">
+              Focus on 2–3 of these in the next few weeks. You can lightly explore GTM ideas, but keep most of your energy in offer, language, and client conversations.
+            </p>
+          </div>
+        `;
+      } else {
+        resultBox.classList.add("result-not-ready");
+        resultTitle.textContent = "You’re in validation season (not GTM yet).";
+        resultMessage.innerHTML =
+          `<p style="line-height:1.6; margin-bottom:0.8rem;"><strong>Your readiness score: ${Math.round(
+            percentage
+          )}%</strong></p>` +
+          `<p style="line-height:1.6;">You’re in a listening and validation season, not a marketing season. That’s wise. Most people try to market before they’re ready and burn out. You’re choosing to build a safer foundation first.</p>`;
+
+        nextSteps.innerHTML = `
+          <div class="action-list">
+            <strong>Your validation roadmap (Aligned work)</strong>
+            <ol>
+              <li>Find 5 people who match your ideal client and invite them into a simple, clear version of your offer at a test price.</li>
+              <li>After each person, ask, “How would you describe what I just helped you with?” and save their language.</li>
+              <li>Notice patterns in their words. That becomes your message. Adjust your offer and pricing as you go.</li>
+              <li>Once at least 3 people say similar things and pay you, return to this snapshot and reassess.</li>
+            </ol>
+            <p style="margin-top:0.7rem; line-height:1.6;">
+              Skip complex GTM plans for now. Focus on 1:1 conversations, simple delivery, and clear questions. That’s still real business building.
+            </p>
+          </div>
+        `;
+      }
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
+    function resetForm() {
+      if (!confirm("Clear all your answers and start fresh?")) return;
       document
-        .querySelectorAll("input, textarea, select")
-        .forEach((el) => el.addEventListener("change", () => {}));
-    });
+        .querySelectorAll('input[type="radio"]')
+        .forEach((input) => (input.checked = false));
+      document
+        .querySelectorAll("textarea")
+        .forEach((textarea) => (textarea.value = ""));
+      document.getElementById("resultBox").classList.remove("show");
+      document.getElementById("progressFill").style.width = "0%";
+    }
+
+    function updateProgress() {
+      const totalFields = 8;
+      let filledFields = 0;
+
+      if (document.querySelector('input[name="paidClients"]:checked'))
+        filledFields++;
+      if (document.getElementById("offerDescription").value.trim())
+        filledFields++;
+      if (document.querySelector('input[name="clientAlignment"]:checked'))
+        filledFields++;
+      if (document.querySelector('input[name="pricing"]:checked'))
+        filledFields++;
+      if (document.querySelector('input[name="messageClarity"]:checked'))
+        filledFields++;
+      if (document.getElementById("mainProblem").value.trim()) filledFields++;
+      if (document.querySelector('input[name="inboundInterest"]:checked'))
+        filledFields++;
+      if (document.querySelector('input[name="closeRate"]:checked'))
+        filledFields++;
+
+      const percentage = (filledFields / totalFields) * 100;
+      document.getElementById("progressFill").style.width = percentage + "%";
+    }
+
+    document
+      .querySelectorAll("input, textarea")
+      .forEach((element) => {
+        element.addEventListener("change", updateProgress);
+        element.addEventListener("input", updateProgress);
+      });
   </script>
 </body>
 </html>
